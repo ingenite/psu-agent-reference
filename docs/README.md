@@ -18,6 +18,7 @@ explains the split. Read `errata.md` before claiming anything about live behavio
 | Synthetic data creation | `tools/factories/` help; SDK model probes `Test-IntuneDeviceModel.ps1`, `Test-EntraUserModel.ps1` |
 | Device-assignment app constraints | `dashboards/ParITInternal/README.md` |
 | Page layout templates | `dashboards/SimpleTemplates/`, `dashboards/MaterialTemplates/` |
+| Native components used together, with observed quirks | `dashboards/ComponentGuide/`; each page closes with why it uses each component |
 | Public landing page | `dashboards/ParHome/`; its test keeps links in step with `.universal/dashboards.ps1` |
 | Design-principles example | `modules/ParVolumeReport/`, `scripts/Get-VolumeSpaceReport.md` |
 | PSU Git settings and SSH keys | `tools/Invoke-GitSettingsApi.ps1`, `tools/Invoke-SshKeyApi.ps1` help |

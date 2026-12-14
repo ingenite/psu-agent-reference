@@ -14,6 +14,11 @@ $Apps = @(
         Href = '/material-templates'
         Description = 'The same page templates styled with a Material Design theme.'
     }
+    @{
+        Name = 'Component Guide'
+        Href = '/component-guide'
+        Description = 'Native components used together, with the reason for each choice on the page.'
+    }
 )
 
 $RepositoryUrl = 'https://github.com/ingenite/psu-agent-reference'
@@ -27,7 +32,7 @@ $Content = {
             }
             New-UDGrid -Version 2 -Container -Spacing 3 -Children {
                 foreach ($app in $Apps) {
-                    New-UDGrid -Version 2 -Item -ExtraSmallSize 12 -MediumSize 4 -Children {
+                    New-UDGrid -Version 2 -Item -ExtraSmallSize 12 -MediumSize 6 -LargeSize 3 -Children {
                         $body = New-UDCardBody -Content {
                             New-UDStack -Direction column -Spacing 2 -Children {
                                 New-UDTypography -Text $app.Name -Variant h6
