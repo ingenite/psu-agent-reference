@@ -4,3 +4,7 @@
 "COMPARE-PERSON-DUPLICATE","alex@example.invalid"
 "COMPARE-PERSON-ABSENT","absent@example.invalid"
 "COMPARE-PERSON-DUPLICATE-UPN","duplicate@example.invalid"
+"LOOKUP-PERSON-JRIVERA","jordan.rivera@example.invalid"
+"LOOKUP-PERSON-RCHEN","riley.chen@example.invalid"
+"LOOKUP-PERSON-MLEE","morgan.lee@example.invalid"
+"LOOKUP-PERSON-STAYLOR","sam.taylor@example.invalid"

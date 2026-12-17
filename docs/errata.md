@@ -13,6 +13,7 @@ PR descriptions (`git log`).
 | Shared variables | Object-valued variable injection was unreliable, so `PAR_FixturePaths` is a JSON string. | `.universal/variables.ps1` |
 | Primary user | The report treats a missing `UserId` as no primary user; Graph's primary-user relationship is not queried. | `Get-Help ConvertTo-ParIntuneDeviceWithoutPrimaryUserReport` |
 | Enrollment types | No verified mapping from Autopilot deployment modes to the synthetic enrollment types. | `Get-Help ./tools/factories/New-FakeIntuneDevice.ps1` |
+| Lookup source shapes | AD, Jamf and Jira fixtures follow vendor documentation, not live output; Jira's spec leaves issue `fields` untyped, and Jamf `userAndLocation.username` as the UPN join is a demonstration choice. | `Get-Help Get-ParJiraIssue`, `Get-Help Get-PITIUserLookupProfile` |
 | CMDB identity | CMDB schema and person-to-UPN mappings are demonstration choices; a unique match does not verify identity or source freshness. | `data/cmdb-person-mappings.csv` |
 | Serial numbers | A serial can appear on several Intune records; a match identifies a candidate CMDB asset, not a unique device. | `Get-Help Resolve-ParIntuneDeviceCmdbAsset` |
 | Management API writes | Git-settings and SSH-key save, create, rename and delete were tested only against mocks; live reads worked. | `tools/Invoke-GitSettingsApi.Tests.ps1`, `tools/Invoke-SshKeyApi.Tests.ps1` |

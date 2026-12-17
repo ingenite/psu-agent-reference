@@ -2,13 +2,15 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # PSU loads this companion in app execution contexts, including deferred callbacks.
-$importParameters = @{
-    Name = Join-Path $PSScriptRoot 'ParITInternalCommands.psm1'
-    Prefix = 'PITI'
-    Scope = 'Local'
-    ErrorAction = 'Stop'
+foreach ($implementation in 'ParITInternalCommands.psm1', 'ParITInternalUserLookup.psm1') {
+    $importParameters = @{
+        Name = Join-Path $PSScriptRoot $implementation
+        Prefix = 'PITI'
+        Scope = 'Local'
+        ErrorAction = 'Stop'
+    }
+    Import-Module @importParameters
 }
-Import-Module @importParameters
 
 Export-ModuleMember -Function @(
     'Get-PITIDeviceAssignmentSnapshot'
@@ -21,4 +23,10 @@ Export-ModuleMember -Function @(
     'New-PITIEvidenceTable'
     'New-PITIEntraEvidence'
     'New-PITIAssignmentSummary'
+    'Get-PITIUserLookupSnapshot'
+    'New-PITIUserLookupState'
+    'Find-PITIUserLookupPerson'
+    'Get-PITIUserLookupProfile'
+    'Format-PITIUserLookupValue'
+    'New-PITIUserLookupProfileView'
 )

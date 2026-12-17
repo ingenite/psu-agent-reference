@@ -11,6 +11,11 @@ $script:SourceFixturePaths = @{
     EntraUser = (Join-Path $PSScriptRoot '../../data/entra-users.csv')
     CmdbAsset = (Join-Path $PSScriptRoot '../../data/cmdb-assets.csv')
     PersonMapping = (Join-Path $PSScriptRoot '../../data/cmdb-person-mappings.csv')
+    AdUser = (Join-Path $PSScriptRoot '../../data/ad-users.json')
+    EntraUserRecord = (Join-Path $PSScriptRoot '../../data/entra-user-records.json')
+    IntuneDeviceRecord = (Join-Path $PSScriptRoot '../../data/intune-device-records.json')
+    JamfComputer = (Join-Path $PSScriptRoot '../../data/jamf-computers.json')
+    JiraIssue = (Join-Path $PSScriptRoot '../../data/jira-issues.json')
 }
 
 $sharedFixtureVariable = Get-Variable -Name 'PAR_FixturePaths' -Scope Global -ErrorAction SilentlyContinue
@@ -51,9 +56,26 @@ foreach ($sourceName in @($script:SourceFixturePaths.Keys)) {
 }
 
 . (Join-Path $PSScriptRoot 'Private/Read-ParFixtureCsv.ps1')
+. (Join-Path $PSScriptRoot 'Private/Read-ParFixtureJson.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-ParIntuneDevice.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-ParEntraUser.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-ParCmdbAsset.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-ParCmdbPersonMapping.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-ParAdUser.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-ParEntraUserRecord.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-ParIntuneDeviceRecord.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-ParJamfComputer.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-ParJiraIssue.ps1')
 
-Export-ModuleMember -Function Get-ParIntuneDevice, Get-ParEntraUser, Get-ParCmdbAsset, Get-ParCmdbPersonMapping
+$exportedFunctions = @(
+    'Get-ParIntuneDevice'
+    'Get-ParEntraUser'
+    'Get-ParCmdbAsset'
+    'Get-ParCmdbPersonMapping'
+    'Get-ParAdUser'
+    'Get-ParEntraUserRecord'
+    'Get-ParIntuneDeviceRecord'
+    'Get-ParJamfComputer'
+    'Get-ParJiraIssue'
+)
+Export-ModuleMember -Function $exportedFunctions

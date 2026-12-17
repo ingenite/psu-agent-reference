@@ -94,7 +94,7 @@ Describe 'CMDB person mapping retrieval' {
                 $rows = @(Get-ParCmdbPersonMapping)
             }
             finally { Pop-Location }
-            $rows | Should -HaveCount 5
+            $rows | Should -HaveCount 9
             $rows[0].personReference | Should -BeExactly 'COMPARE-PERSON-ALEX'
         }
 
@@ -106,7 +106,7 @@ Describe 'CMDB person mapping retrieval' {
             Remove-Module ParData
             Import-Module $modulePath -ArgumentList @{ PersonMapping = $fixturePath } -Force
             (Get-ParCmdbPersonMapping).personReference | Should -BeExactly $mapping.personReference
-            @(Get-ParCmdbAsset) | Should -HaveCount 11
+            @(Get-ParCmdbAsset) | Should -HaveCount 16
         }
 
         It 'anchors a relative path at import and rereads contents without reimporting' {

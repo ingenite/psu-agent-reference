@@ -1,5 +1,6 @@
 $Navigation = @(
     New-UDListItem -Label 'Reports' -Href '/reports'
+    New-UDListItem -Label 'User lookup' -Href '/user-lookup'
 )
 
 $HeaderContent = {
