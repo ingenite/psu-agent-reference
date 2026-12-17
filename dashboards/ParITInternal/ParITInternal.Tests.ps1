@@ -52,7 +52,7 @@ Describe 'PAR IT Internal' {
     }
 
     Context 'Companion command identity' {
-        It 'exposes exactly the ten PITI commands through the companion' {
+        It 'exposes exactly the sixteen PITI commands through the companion' {
             $expectedNames = @(
                 'Get-PITIDeviceAssignmentSnapshot'
                 'New-PITIDeviceAssignmentState'
@@ -64,9 +64,15 @@ Describe 'PAR IT Internal' {
                 'New-PITIEvidenceTable'
                 'New-PITIEntraEvidence'
                 'New-PITIAssignmentSummary'
+                'Get-PITIUserLookupSnapshot'
+                'New-PITIUserLookupState'
+                'Find-PITIUserLookupPerson'
+                'Get-PITIUserLookupProfile'
+                'Format-PITIUserLookupValue'
+                'New-PITIUserLookupProfileView'
             )
             $commands = @(Get-Command -Module ParITInternal)
-            $commands | Should -HaveCount 10
+            $commands | Should -HaveCount 16
             ($commands.Name | Sort-Object) | Should -Be ($expectedNames | Sort-Object)
             foreach ($name in $expectedNames) {
                 Get-Command -Name ($name -replace '-PITI', '-') -ListImported -ErrorAction SilentlyContinue | Should -BeNullOrEmpty

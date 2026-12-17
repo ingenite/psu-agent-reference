@@ -508,7 +508,7 @@ Describe '<Command> fixture retrieval' -ForEach @(
         }
         finally { Pop-Location }
 
-        $expectedCount = if ($SourceName -eq 'EntraUser') { 4 } else { 11 }
+        $expectedCount = if ($SourceName -eq 'EntraUser') { 4 } else { 16 }
         $records | Should -HaveCount $expectedCount
         $expectedId = if ($SourceName -eq 'EntraUser') { '10000000-0000-4000-8000-000000000001' } else { 'COMPARE-ASSET-001' }
         $records[0].$IdProperty | Should -BeExactly $expectedId
@@ -529,7 +529,7 @@ Describe '<Command> fixture retrieval' -ForEach @(
         (& $Command).$IdProperty | Should -BeExactly $record.$IdProperty
         @(Get-ParIntuneDevice) | Should -HaveCount 11
         $otherCommand = if ($SourceName -eq 'EntraUser') { 'Get-ParCmdbAsset' } else { 'Get-ParEntraUser' }
-        $expectedCount = if ($SourceName -eq 'EntraUser') { 11 } else { 4 }
+        $expectedCount = if ($SourceName -eq 'EntraUser') { 16 } else { 4 }
         @(& $otherCommand) | Should -HaveCount $expectedCount
     }
 
@@ -690,12 +690,12 @@ $users = @(Get-ParEntraUser)
         $LASTEXITCODE | Should -Be 0
         $result.AfterImport | Should -Be 0
         $result.AfterCmdb | Should -Be 0
-        $result.AssetCount | Should -Be 11
-        $result.MappingCount | Should -Be 5
+        $result.AssetCount | Should -Be 16
+        $result.MappingCount | Should -Be 9
         $result.UserCount | Should -Be 4
         $result.UsersVersion | Should -BeExactly '2.41.2'
         $result.DeviceSdkCount | Should -Be 0
-        ($result.Exports -join ',') | Should -BeExactly 'Get-ParCmdbAsset,Get-ParCmdbPersonMapping,Get-ParEntraUser,Get-ParIntuneDevice'
+        ($result.Exports -join ',') | Should -BeExactly 'Get-ParAdUser,Get-ParCmdbAsset,Get-ParCmdbPersonMapping,Get-ParEntraUser,Get-ParEntraUserRecord,Get-ParIntuneDevice,Get-ParIntuneDeviceRecord,Get-ParJamfComputer,Get-ParJiraIssue'
     }
 }
 

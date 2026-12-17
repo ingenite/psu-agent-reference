@@ -1,0 +1,77 @@
+[
+  {
+    "id": "101",
+    "udid": "50000000-0000-4000-8000-000000000101",
+    "general": {
+      "name": "SYNTH-LOOKUP-JRIVERA-MAC",
+      "lastContact": "2026-12-16T07:55:00Z",
+      "managementId": "51000000-0000-4000-8000-000000000101"
+    },
+    "hardware": {
+      "make": "Apple",
+      "model": "MacBook Pro",
+      "serialNumber": "LOOKUP-101"
+    },
+    "operatingSystem": {
+      "name": "macOS",
+      "version": "15.2",
+      "fileVault2Status": "ALL_ENCRYPTED"
+    },
+    "userAndLocation": {
+      "username": "jordan.rivera@example.invalid",
+      "realname": "Jordan Rivera",
+      "email": "jordan.rivera@example.invalid",
+      "position": "Account Manager"
+    }
+  },
+  {
+    "id": "102",
+    "udid": "50000000-0000-4000-8000-000000000102",
+    "general": {
+      "name": "SYNTH-LOOKUP-MLEE-MAC",
+      "lastContact": "2026-11-20T18:30:00Z",
+      "managementId": "51000000-0000-4000-8000-000000000102"
+    },
+    "hardware": {
+      "make": "Apple",
+      "model": "MacBook Air",
+      "serialNumber": "LOOKUP-102"
+    },
+    "operatingSystem": {
+      "name": "macOS",
+      "version": "14.7.1",
+      "fileVault2Status": "NOT_ENCRYPTED"
+    },
+    "userAndLocation": {
+      "username": "morgan.lee@example.invalid",
+      "realname": "Morgan Lee",
+      "email": "morgan.lee@example.invalid",
+      "position": "Designer"
+    }
+  },
+  {
+    "id": "103",
+    "udid": "50000000-0000-4000-8000-000000000103",
+    "general": {
+      "name": "SYNTH-LOOKUP-LAB-MAC",
+      "lastContact": "2026-12-14T11:00:00Z",
+      "managementId": "51000000-0000-4000-8000-000000000103"
+    },
+    "hardware": {
+      "make": "Apple",
+      "model": "Mac mini",
+      "serialNumber": "LOOKUP-103"
+    },
+    "operatingSystem": {
+      "name": "macOS",
+      "version": "15.2",
+      "fileVault2Status": "ALL_ENCRYPTED"
+    },
+    "userAndLocation": {
+      "username": null,
+      "realname": null,
+      "email": null,
+      "position": null
+    }
+  }
+]
