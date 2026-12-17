@@ -44,37 +44,23 @@ see the errata for gaps.
 
 ## User lookup
 
-`/par-it-internal/user-lookup` lets Service Desk reps find a person by name, email,
-UPN or SAM account name, then see their account, Intune and Jamf devices, CMDB
-assets and Jira issues together. Search and join rules are in
-`Get-Help Find-PITIUserLookupPerson -Full` and `Get-Help Get-PITIUserLookupProfile -Full`.
+`/par-it-internal/user-lookup` puts a person's account, Intune and Jamf devices,
+CMDB assets and Jira issues on one page. Search, join and per-source failure rules
+are in `Get-Help Find-PITIUserLookupPerson -Full` and
+`Get-Help Get-PITIUserLookupProfile -Full`; the constraints above also apply.
 
-- **One account card, with only what a rep checks first.** AD is assumed to sync
-  to Entra ID, so the card shows AD's values and only notes the sync. A person
-  with no AD account shows Entra's values, and the flags only AD has read
-  "AD only". Devices, assets and issues are short lists whose card headers flag
-  what needs attention.
-- **Sample people are listed on the page** so visitors can try the demo without
-  reading the data files. A test checks that each sample still finds someone.
-- **Grids sit inside a plain `div` when a Stack spaces them.** Without the
-  theme's `useFlexGap`, Stack spacing replaces the Grid's negative margins and
-  shifts its content sideways.
-
-- **Sources are plain objects shaped like each vendor's output.** AD records use
-  `Get-ADUser` property names, Entra and Intune use Graph names, and Jamf and Jira
-  follow their REST shapes. Nothing is built as an SDK model, so the page doesn't
-  need the Graph modules. Replace a `ParData` command to use a real source or a
-  synced database.
-- **The Entra and Intune record files repeat the CSV users and devices.** They add
-  properties and people the device-assignment reports don't use. A test keeps the
-  shared values in step.
-- **Each source loads and fails on its own.** One unavailable system shows a
-  per-section error, not an empty section, and the other sections still show.
-  If AD or Entra failed, the results say they may be incomplete.
-- **Everything joins on UPN, and ambiguity stays visible.** Accounts that share a
-  UPN (ignoring case) are one person and are all shown; none is chosen. A CMDB
-  reference with several mappings is flagged as shared. Accounts without a UPN
-  can be found but join nothing.
+- **AD is the account of record.** It is assumed to sync to Entra ID, so the card
+  shows AD's values. Entra-only people show Entra's, and AD-only flags read "AD only".
+- **Sources are plain objects in vendor shapes,** so the page needs no Graph
+  modules. Replace a `ParData` command to use a real source or a synced database.
+  The Entra and Intune record files repeat the CSV users and devices; a test keeps
+  the shared values in step.
+- **Search has no `-OnValidate`, and each result names its query.** In PSU
+  2026.3.0, `-OnValidate` disabled Search after each keystroke until the server
+  answered, so a quick Enter was dropped. Enter within about 0.3 s of the last
+  keystroke still sent the previous text, as did `-OnEnter` and `Get-UDElement`.
 - **Search state is per tab, data per session.** The query and chosen person use
-  `$Page:` scope, so two tabs can look up different people; the loaded sources
-  use `$Session:` scope and reload only on Refresh data.
+  `$Page:` scope; loaded sources use `$Session:` scope and reload only on Refresh data.
+- **Chip color carries no meaning.** In dark mode the default theme showed success,
+  warning and error chips in much the same blue (PSU 2026.3.0); light mode was
+  fine. Each chip writes its state out, and problem chips add an icon.

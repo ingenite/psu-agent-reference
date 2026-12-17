@@ -38,11 +38,7 @@ New-UDPage -Name 'User lookup' -Url '/user-lookup' -AutoInclude -Content {
                         $searchAvatar = New-UDAvatar -Children { New-UDIcon -Icon 'MagnifyingGlass' }
                         $searchHeader = New-UDCardHeader -Title 'Find a person' -SubHeader 'Searches Active Directory and Entra ID' -Avatar $searchAvatar
                         $searchBody = New-UDCardBody -Content {
-                            # Returning nothing from -OnSubmit keeps the form on the page for the next search.
-                            # No -OnValidate: in PSU 2026.3.0 it disabled Search after each keystroke until the
-                            # server answered, so a quick Enter was dropped. Short queries are reported below.
-                            # Enter within about 0.3 s of the last keystroke still sent the previous text, as did
-                            # -OnEnter and Get-UDElement, so every result names the query it answers.
+                            # No -OnValidate, and results name their query: PSU 2026.3.0 input timing, see README.
                             New-UDForm -Id 'user-lookup-search' -SubmitText 'Search' -ButtonVariant contained -Children {
                                 New-UDTextbox -Id 'query' -Label 'Name, email, UPN or SAM account name' -HelperText 'At least 2 characters. Names match anywhere; email, UPN and SAM match from the start.' -Variant outlined -FullWidth
                             } -OnSubmit {
@@ -120,7 +116,6 @@ New-UDPage -Name 'User lookup' -Url '/user-lookup' -AutoInclude -Content {
                         $selectedKey = $people[0].Key
                     }
                     else {
-                        # A list brings its own padding, so a plain Paper is enough to set it apart.
                         New-UDPaper -Elevation 1 -Children {
                             New-UDList -SubHeader "$($people.Count) people match '$($result.Query)'. Choose one." -Children {
                                 foreach ($person in $people) {
